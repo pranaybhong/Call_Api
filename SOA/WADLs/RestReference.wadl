@@ -1,0 +1,25 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<application xmlns:soa="http://www.oracle.com/soa/rest" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://wadl.dev.java.net/2009/02">
+   <doc title="RestReference">RestReference</doc>
+   <grammars>
+      <schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://xmlns.oracle.com/REST_Adapter/CALL_Api/RestReference" elementFormDefault="qualified">
+            <element name="empty">
+                <complexType/>
+            </element>
+        </schema>
+      <xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:import namespace="http://TargetNamespace.com/RestService_POST_request" schemaLocation="../Schemas/root_element.xsd"/>
+        </xsd:schema>
+   </grammars>
+   <resources>
+      <resource path="/objects">
+         <method name="GET" soa:wsdlOperation="GET">
+            <request/>
+            <response status="200">
+               <representation mediaType="application/xml" element="cns:Root-Element" xmlns:cns="http://TargetNamespace.com/RestService_POST_request"/>
+               <representation mediaType="application/json" element="cns:Root-Element" xmlns:cns="http://TargetNamespace.com/RestService_POST_request"/>
+            </response>
+         </method>
+      </resource>
+   </resources>
+</application>
